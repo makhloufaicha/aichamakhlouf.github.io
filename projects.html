@@ -1,0 +1,540 @@
+<!DOCTYPE HTML>
+<!--
+    Massively by HTML5 UP
+    html5up.net | @ajlkn
+    Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+    <head>
+        <title>Projects - Aicha Makhlouf</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <link rel="stylesheet" href="assets/css/main.css" />
+        <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+        <style>
+            /* --- GRILLE DES PROJETS (4 PAR LIGNE) --- */
+            .project-4-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+                margin-top: 2rem;
+            }
+            .project-card {
+                background: rgba(0, 0, 0, 0.02);
+                border: 1px solid rgba(0, 0, 0, 0.1);
+                padding: 15px;
+                text-align: center;
+                border-radius: 4px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+            .project-card h3 {
+                font-size: 0.95rem;
+                margin: 10px 0;
+                line-height: 1.3;
+                height: 45px;
+                overflow: hidden;
+            }
+            .project-card .image img {
+                width: 100%;
+                height: 140px;
+                object-fit: cover;
+                border-radius: 2px;
+                transition: transform 0.2s ease;
+            }
+            .project-card .image:hover img {
+                transform: scale(1.02);
+            }
+            .project-card .button {
+                padding: 0 10px;
+                height: 35px;
+                line-height: 35px;
+                font-size: 0.75rem;
+                width: 100%;
+            }
+
+            /* Responsive */
+            @media screen and (max-width: 1080px) {
+                .project-4-grid { grid-template-columns: repeat(3, 1fr); }
+            }
+            @media screen and (max-width: 768px) {
+                .project-4-grid { grid-template-columns: repeat(2, 1fr); }
+            }
+            @media screen and (max-width: 480px) {
+                .project-4-grid { grid-template-columns: 1fr; }
+            }
+
+            /* --- SYSTÈME DE MODALE CSS ROBUSTE (SANS LIEN ENVELOPPANT) --- */
+            .modal-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.6);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s ease;
+            }
+            /* L'astuce magique : On met un lien invisible qui prend tout l'espace de l'overlay */
+            .modal-close-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+                cursor: default;
+            }
+            .modal-overlay:target {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .modal-content {
+                background: #ffffff;
+                color: #222222;
+                width: 90%;
+                max-width: 550px;
+                max-height: 90vh;
+                padding: 30px;
+                border-radius: 4px;
+                box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+                overflow-y: auto;
+                text-align: center;
+                position: relative;
+                z-index: 2; /* Reste au-dessus du lien de fermeture */
+                animation: scaleUp 0.3s ease;
+            }
+            @keyframes scaleUp {
+                from { transform: scale(0.9); opacity: 0; }
+                to { transform: scale(1); opacity: 1; }
+            }
+            .modal-content h2 {
+                color: #111111;
+                font-size: 1.5rem;
+                margin-bottom: 5px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            .modal-subtitle {
+                color: #777777;
+                font-style: italic;
+                margin-bottom: 20px;
+                font-size: 0.9rem;
+            }
+            .modal-content img {
+                width: 100%;
+                max-height: 230px;
+                object-fit: cover;
+                border-radius: 4px;
+                margin-bottom: 20px;
+            }
+            .modal-divider {
+                width: 50px;
+                height: 2px;
+                background: #ba5a34;
+                margin: 20px auto;
+            }
+            .modal-details {
+                font-size: 0.85rem;
+                color: #555555;
+                margin-top: 15px;
+                text-align: left;
+                background: #f8f9fa;
+                padding: 15px;
+                border-radius: 4px;
+            }
+            .btn-close {
+                display: inline-block;
+                background: #f05235 !important;
+                color: #ffffff !important;
+                font-weight: bold;
+                text-transform: uppercase;
+                padding: 10px 25px;
+                border-radius: 50px;
+                text-decoration: none;
+                margin-top: 25px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+                font-size: 0.85rem;
+                border: none !important;
+            }
+            .btn-close:hover {
+                background: #d43f21 !important;
+            }
+        </style>
+    </head>
+    <body class="is-preload">
+
+        <div id="wrapper">
+
+            <!-- Header -->
+            <header id="header">
+                <a href="index.html" class="logo">Aicha Makhlouf</a>
+            </header>
+
+            <!-- Navigation -->
+            <nav id="nav">
+                <ul class="links">
+                    <li><a href="index.html">Profile &amp; Expertise</a></li>
+                    <li class="active"><a href="projects.html">Projects</a></li>
+                    <li><a href="formation.html">Education</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <ul class="icons">
+                     <li><a href="https://www.linkedin.com/in/aicha-m24030611/" class="icon brands fa-linkedin-in" target="_blank"><span class="label">LinkedIn</span></a></li>
+                </ul>
+            </nav>
+
+            <!-- Main Content Area -->
+            <div id="main">
+                <header class="major">
+                    <h2>My Projects</h2>
+                    <p>Click on the image or "Full Story" to view project specifications, architectures and technical details.</p>
+                </header>
+
+                <!-- Grille principale (4 par ligne) -->
+                <div class="project-4-grid">
+                    
+                    <!-- LIGNE 1 -->
+                    <div class="project-card">
+                        <a href="#proj1" class="image"><img src="images/AI E-learning Platform.png" alt="" /></a>
+                        <h3>AI E-learning Platform</h3>
+                        <a href="#proj1" class="button primary">Full Story</a>
+                    </div>
+
+                    <div class="project-card">
+                        <a href="#proj2" class="image"><img src="images/Emotion Recognition.png" alt="" /></a>
+                        <h3>Emotion Recognition</h3>
+                        <a href="#proj2" class="button primary">Full Story</a>
+                    </div>
+
+                    <div class="project-card">
+                        <a href="#proj3" class="image"><img src="images/Traffic Manager.png" alt="" /></a>
+                        <h3>Traffic Manager</h3>
+                        <a href="#proj3" class="button primary">Full Story</a>
+                    </div>
+
+                    <div class="project-card">
+                        <a href="#proj4" class="image"><img src="images/3D scanner.png" alt="" /></a>
+                        <h3>Conception 3D Scanner</h3>
+                        <a href="#proj4" class="button primary">Full Story</a>
+                    </div>
+
+                    <!-- LIGNE 2 -->
+                    <div class="project-card">
+                        <a href="#proj5" class="image"><img src="images/Task manager.png" alt="" /></a>
+                        <h3>Task Manager Suite</h3>
+                        <a href="#proj5" class="button primary">Full Story</a>
+                    </div>
+
+                    <div class="project-card">
+                        <a href="#proj6" class="image"><img src="images/MQTT tester.png" alt="" /></a>
+                        <h3>MQTT Messaging Tester</h3>
+                        <a href="#proj6" class="button primary">Full Story</a>
+                    </div>
+
+                    <div class="project-card">
+                        <a href="#proj7" class="image"><img src="images/OPCVM desktop.png" alt="" /></a>
+                        <h3>Desktop OPCVM App</h3>
+                        <a href="#proj7" class="button primary">Full Story</a>
+                    </div>
+
+                    <div class="project-card">
+                        <a href="#proj8" class="image"><img src="images/OPCVM web.png" alt="" /></a>
+                        <h3>Web OPCVM Platform</h3>
+                        <a href="#proj8" class="button primary">Full Story</a>
+                    </div>
+
+                    <!-- LIGNE 3 -->
+                    <div class="project-card">
+                        <a href="#proj9" class="image"><img src="images/winrest.jpg" alt="" /></a>
+                        <h3>Winrest Automation</h3>
+                        <a href="#proj9" class="button primary">Full Story</a>
+                    </div>
+
+                    <div class="project-card">
+                        <a href="#proj10" class="image"><img src="images/Real-time Threat Mapping.png" alt="" /></a>
+                        <h3>Real-time Threat Mapping</h3>
+                        <a href="#proj10" class="button primary">Full Story</a>
+                    </div>
+
+                    <div class="project-card">
+                        <a href="#proj11" class="image"><img src="images/Bridge Control System.png" alt="" /></a>
+                        <h3>Bridge Control System</h3>
+                        <a href="#proj11" class="button primary">Full Story</a>
+                    </div>
+
+                    <div class="project-card">
+                        <a href="#proj12" class="image"><img src="images/CRM App.png" alt="" /></a>
+                        <h3>CRM Web Application</h3>
+                        <a href="#proj12" class="button primary">Full Story</a>
+                    </div>
+
+                    <!-- LIGNE 4 -->
+                    <div class="project-card">
+                        <a href="#proj13" class="image"><img src="images/yamaichi.png" alt="" /></a>
+                        <h3>Test Devices Controller</h3>
+                        <a href="#proj13" class="button primary">Full Story</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 LES FENÊTRES MODALES POP-UP CORRIGÉES
+                 ========================================== -->
+
+            <!-- Modale 1: AI Platform -->
+            <div id="proj1" class="modal-overlay">
+                <a href="#main" class="modal-close-overlay"></a>
+                <div class="modal-content">
+                    <h2>AI E-Learning</h2>
+                    <div class="modal-subtitle">SaaS Platform</div>
+                    <img src="images/AI E-learning Platform.png" alt="" />
+                    <div class="modal-divider"></div>
+                    <p style="text-align: justify; font-size: 0.95rem;">
+                        Developing a full-scale SaaS platform featuring an AI tutor, speech-to-text learning, a course marketplace, live chat, gamification, and a scalable cloud infrastructure.
+                    </p>
+                    <div class="modal-details">
+                        <strong>Core Stack:</strong> React.js, Next.js, Redux, Node.js, PostgreSQL, OpenAI API, AWS
+                    </div>
+                    <a href="#main" class="btn-close">&#10006; RETOUR</a>
+                </div>
+            </div>
+
+            <!-- Modale 2: Emotion Recognition -->
+            <div id="proj2" class="modal-overlay">
+                <a href="#main" class="modal-close-overlay"></a>
+                <div class="modal-content">
+                    <h2>Emotion Recognition</h2>
+                    <div class="modal-subtitle">Computer Vision System</div>
+                    <img src="images/Emotion Recognition.png" alt="" />
+                    <div class="modal-divider"></div>
+                    <p style="text-align: justify; font-size: 0.95rem;">
+                        Built a smart monitoring system leveraging OpenCV for live face detection and facial landmark tracking (eyes, nose, mouth). Extracted movement features to train Support Vector Machines (SVM) models capable of classifying emotions in real-time video streams.
+                    </p>
+                    <div class="modal-details">
+                        <strong>Core Stack:</strong> Python, C++, Matlab, OpenCV, Machine Learning (SVM)
+                    </div>
+                    <a href="#main" class="btn-close">&#10006; RETOUR</a>
+                </div>
+            </div>
+
+            <!-- Modale 3: Traffic Manager -->
+            <div id="proj3" class="modal-overlay">
+                <a href="#main" class="modal-close-overlay"></a>
+                <div class="modal-content">
+                    <h2>Traffic Manager</h2>
+                    <div class="modal-subtitle">Web Mapping Solution</div>
+                    <img src="images/Traffic Manager.png" alt="" />
+                    <div class="modal-divider"></div>
+                    <p style="text-align: justify; font-size: 0.95rem;">
+                        Conceived and implemented a transit web application that provides real-time tracking metrics. It displays the precise location of buses on Google Maps and dynamically calculates the estimated time left to reach subsequent stations based on live traffic density.
+                    </p>
+                    <div class="modal-details">
+                        <strong>Core Stack:</strong> ASP.NET, C#, Visual Studio 2017, Google Maps API
+                    </div>
+                    <a href="#main" class="btn-close">&#10006; RETOUR</a>
+                </div>
+            </div>
+
+            <!-- Modale 4: 3D Scanner -->
+            <div id="proj4" class="modal-overlay">
+                <a href="#main" class="modal-close-overlay"></a>
+                <div class="modal-content">
+                    <h2>3D Scanner</h2>
+                    <div class="modal-subtitle">Hardware &amp; Firmware Design</div>
+                    <img src="images/3D scanner.png" alt="" />
+                    <div class="modal-divider"></div>
+                    <p style="text-align: justify; font-size: 0.95rem;">
+                        Designed the mechanical layout and 3D modeling of a scanner alongside optimal hardware power configuration. Developed the control loop firmware on a Raspberry Pi, built UI windows/menus with Qt for configuration, and used OpenCV for clear image acquisition.
+                    </p>
+                    <div class="modal-details">
+                        <strong>Core Stack:</strong> Raspberry Pi, C++, Qt Framework, OpenCV, Electrical Sizing
+                    </div>
+                    <a href="#main" class="btn-close">&#10006; RETOUR</a>
+                </div>
+            </div>
+
+            <!-- Modale 5: Task Manager -->
+            <div id="proj5" class="modal-overlay">
+                <a href="#main" class="modal-close-overlay"></a>
+                <div class="modal-content">
+                    <h2>Task Manager</h2>
+                    <div class="modal-subtitle">State Management Project</div>
+                    <img src="images/Task manager.png" alt="" />
+                    <div class="modal-divider"></div>
+                    <p style="text-align: justify; font-size: 0.95rem;">
+                        Developed a clean web application ensuring optimized CRUD task operations and smart categorizations. Features reliable global state management architecture via Redux Toolkit and a safe secure login pipeline coupled with a flexible NoSQL schema setup.
+                    </p>
+                    <div class="modal-details">
+                        <strong>Core Stack:</strong> React.js, Redux Toolkit, Node.js, Express, MongoDB, Firebase/Auth
+                    </div>
+                    <a href="#main" class="btn-close">&#10006; RETOUR</a>
+                </div>
+            </div>
+
+            <!-- Modale 6: MQTT Tester -->
+            <div id="proj6" class="modal-overlay">
+                <a href="#main" class="modal-close-overlay"></a>
+                <div class="modal-content">
+                    <h2>MQTT Messaging Tester</h2>
+                    <div class="modal-subtitle">Internal Application (Carmenta)</div>
+                    <img src="images/MQTT tester.png" alt="" />
+                    <div class="modal-divider"></div>
+                    <p style="text-align: justify; font-size: 0.95rem;">
+                        Developed a desktop tool to read and test backend MQTT messages in real-time, displaying a complete history of geographical positions directly mapped on the dashboard.
+                    </p>
+                    <div class="modal-details">
+                        <strong>Core Stack:</strong> C# / .NET, WPF, React.js, Redux, Node.js, MQTT Explorer
+                    </div>
+                    <a href="#main" class="btn-close">&#10006; RETOUR</a>
+                </div>
+            </div>
+
+            <!-- Modale 7: TSI Desktop OPCVM -->
+            <div id="proj7" class="modal-overlay">
+                <a href="#main" class="modal-close-overlay"></a>
+                <div class="modal-content">
+                    <h2>Desktop OPCVM</h2>
+                    <div class="modal-subtitle">Financial Portfolio Management (TSI)</div>
+                    <img src="images/OPCVM desktop.png" alt="" />
+                    <div class="modal-divider"></div>
+                    <p style="text-align: justify; font-size: 0.95rem;">
+                        Enhancement of existing desktop functionalities related to financial portfolio management. Designed utilizing UML and focused on key performance improvements of data processing algorithms and business logic mapping.
+                    </p>
+                    <div class="modal-details">
+                        <strong>Core Stack:</strong> C#, .NET Framework, WPF, SQL Server, LINQ, UML, Entity Framework
+                    </div>
+                    <a href="#main" class="btn-close">&#10006; RETOUR</a>
+                </div>
+            </div>
+
+            <!-- Modale 8: TSI Web OPCVM -->
+            <div id="proj8" class="modal-overlay">
+                <a href="#main" class="modal-close-overlay"></a>
+                <div class="modal-content">
+                    <h2>Web OPCVM Platform</h2>
+                    <div class="modal-subtitle">Financial Software Migration (TSI)</div>
+                    <img src="images/OPCVM web.png" alt="" />
+                    <div class="modal-divider"></div>
+                    <p style="text-align: justify; font-size: 0.95rem;">
+                        Frontend development and design for the comprehensive migration of the OPCVM financial platform from a traditional desktop WPF application into a scalable, high-performance web-based cloud solution. Developed utilizing CQRS pattern constraints.
+                    </p>
+                    <div class="modal-details">
+                        <strong>Core Stack:</strong> Angular, TypeScript, C# .NET, CQRS Architecture, HTML5/CSS3
+                    </div>
+                    <a href="#main" class="btn-close">&#10006; RETOUR</a>
+                </div>
+            </div>
+
+            <!-- Modale 9: TSI Winrest -->
+            <div id="proj9" class="modal-overlay">
+                <a href="#main" class="modal-close-overlay"></a>
+                <div class="modal-content">
+                    <h2>Winrest Testing Suite</h2>
+                    <div class="modal-subtitle">Quality Assurance Automation (TSI)</div>
+                    <img src="images/winrest.jpg" alt="" />
+                    <div class="modal-divider"></div>
+                    <p style="text-align: justify; font-size: 0.95rem;">
+                        Development, architectural design, and reliable execution of robust automated tests for the Newrest website enterprise pipelines to enforce platform scaling stability.
+                    </p>
+                    <div class="modal-details">
+                        <strong>Core Stack:</strong> C#, Selenium WebDriver, SQL, Test Automation Engines
+                    </div>
+                    <a href="#main" class="btn-close">&#10006; RETOUR</a>
+                </div>
+            </div>
+
+            <!-- Modale 10: Carmenta Threats -->
+            <div id="proj10" class="modal-overlay">
+                <a href="#main" class="modal-close-overlay"></a>
+                <div class="modal-content">
+                    <h2>Threats Location App</h2>
+                    <div class="modal-subtitle">Real-Time Web Mapping (Carmenta)</div>
+                    <img src="images/Real-time Threat Mapping.png" alt="" />
+                    <div class="modal-divider"></div>
+                    <p style="text-align: justify; font-size: 0.95rem;">
+                        Modifications and design updates in frontend web tracking modules to trace, isolate, and view backend real-time security threats and location parameters directly on interactive maps.
+                    </p>
+                    <div class="modal-details">
+                        <strong>Core Stack:</strong> React.js, Redux, Node.js, JavaScript, Mqtt Explorer
+                    </div>
+                    <a href="#main" class="btn-close">&#10006; RETOUR</a>
+                </div>
+            </div>
+
+            <!-- Modale 11: Beanair Bridges -->
+            <div id="proj11" class="modal-overlay">
+                <a href="#main" class="modal-close-overlay"></a>
+                <div class="modal-content">
+                    <h2>Bridge Control System</h2>
+                    <div class="modal-subtitle">Desktop Infrastructure Monitoring (Beanair)</div>
+                    <img src="images/Bridge Control System.png" alt="" />
+                    <div class="modal-divider"></div>
+                    <p style="text-align: justify; font-size: 0.95rem;">
+                        Development of a mission-critical desktop automation tool configured to handle real-time bridge monitoring controllers. Managed SOA architectures, unit validation suites, and technical leading structures.
+                    </p>
+                    <div class="modal-details">
+                        <strong>Core Stack:</strong> C#, WPF .NET, C++/Qt, Python, SQL, SOA, MS Unit Test
+                    </div>
+                    <a href="#main" class="btn-close">&#10006; RETOUR</a>
+                </div>
+            </div>
+
+            <!-- Modale 12: Redline CRM -->
+            <div id="proj12" class="modal-overlay">
+                <a href="#main" class="modal-close-overlay"></a>
+                <div class="modal-content">
+                    <h2>CRM Web Application</h2>
+                    <div class="modal-subtitle">Enterprise Relationship Suite (Redline)</div>
+                    <img src="images/CRM App.png" alt="" />
+                    <div class="modal-divider"></div>
+                    <p style="text-align: justify; font-size: 0.95rem;">
+                        Full-stack implementation of a multi-tier CRM web application built using ASP.NET frameworks, secure REST interface layers, and automated verification testing components.
+                    </p>
+                    <div class="modal-details">
+                        <strong>Core Stack:</strong> ASP.NET MVC5, C#, SQL Server, MongoDB, Moq, NUnit, HTML5/JS
+                    </div>
+                    <a href="#main" class="btn-close">&#10006; RETOUR</a>
+                </div>
+            </div>
+
+            <!-- Modale 13: Yamaichi Embedded -->
+            <div id="proj13" class="modal-overlay">
+                <a href="#main" class="modal-close-overlay"></a>
+                <div class="modal-content">
+                    <h2>Test Devices Controller</h2>
+                    <div class="modal-subtitle">Embedded Systems Ecosystem (Yamaichi)</div>
+                    <img src="images/yamaichi.png" alt="" />
+                    <div class="modal-divider"></div>
+                    <p style="text-align: left; font-size: 0.95rem;">
+                        • Control various hardware test devices using Beaglebone Black system targets.<br/>
+                        • Establish a lightweight responsive website dashboard to control the card IO pipelines cleanly.
+                    </p>
+                    <div class="modal-details">
+                        <strong>Core Stack:</strong> Beaglebone Black, C / C++, Eclipse IDE, HTML5, CSS3, JavaScript
+                    </div>
+                    <a href="#main" class="btn-close">&#10006; RETOUR</a>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Scripts -->
+        <script src="assets/js/jquery.min.js"></script>
+        <script src="assets/js/jquery.scrollex.min.js"></script>
+        <script src="assets/js/jquery.scrolly.min.js"></script>
+        <script src="assets/js/browser.min.js"></script>
+        <script src="assets/js/breakpoints.min.js"></script>
+        <script src="assets/js/util.js"></script>
+        <script src="assets/js/main.js"></script>
+
+    </body>
+</html>

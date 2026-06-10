@@ -1,0 +1,321 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Aicha Makhlouf - Software Engineer</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <link rel="stylesheet" href="assets/css/main.css" />
+        <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+        <style>
+            /* --- RESTRUCTURATION DU DESIGN DE L'INTRO --- */
+            #intro h1 {
+                font-size: 4rem;
+                font-weight: 900;
+                letter-spacing: 4px;
+                margin-bottom: 10px;
+            }
+            #intro p {
+                font-size: 1.2rem;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.7);
+            }
+
+            /* --- SECTION HERO ATTRACTIVE (Style Coral Network) --- */
+            .hero-welcome {
+                position: relative;
+                background: linear-gradient(135deg, #f05235 0%, #ba5a34 100%);
+                color: #ffffff;
+                text-align: center;
+                padding: 90px 40px;
+                margin: 2rem 0 4rem 0;
+                border-radius: 6px;
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(240, 82, 53, 0.2);
+            }
+            
+            /* Fond réseau interconnecté en SVG */
+            .hero-bg-network {
+                position: absolute;
+                top: 0; left: 0; width: 100%; height: 100%;
+                opacity: 0.12;
+                pointer-events: none;
+            }
+
+            .hero-welcome h2 {
+                color: #ffffff !important;
+                font-size: 2.4rem !important;
+                margin-bottom: 20px !important;
+                font-weight: 800 !important;
+                letter-spacing: 2px !important;
+                border: none !important;
+                padding: 0 !important;
+            }
+
+            .hero-welcome p {
+                max-width: 750px;
+                margin: 0 auto 35px auto;
+                font-size: 1.15rem;
+                line-height: 1.7;
+                color: rgba(255, 255, 255, 0.95);
+                font-style: normal !important;
+            }
+
+            .btn-hero {
+                display: inline-block;
+                background: #ffffff !important;
+                color: #ba5a34 !important;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                padding: 14px 40px;
+                border-radius: 50px;
+                text-decoration: none;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+                transition: all 0.3s ease;
+                border: none !important;
+                font-size: 0.9rem;
+            }
+            .btn-hero:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+                color: #f05235 !important;
+            }
+
+            /* --- TITRES DE SECTIONS --- */
+            .main-section-title {
+                text-align: center;
+                text-transform: uppercase;
+                letter-spacing: 4px;
+                font-size: 2.2rem !important;
+                margin: 4rem 0 1.5rem 0 !important;
+                color: #111111;
+                border: none !important;
+                padding: 0 !important;
+            }
+            
+            .main-section-title::after {
+                content: '';
+                display: block;
+                width: 50px;
+                height: 3px;
+                background: #ba5a34;
+                margin: 15px auto 0 auto;
+            }
+
+            /* --- CARTES MODERNES DE COMPÉTENCES --- */
+            .expertise-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 35px;
+                margin: 3rem 0;
+            }
+
+            .expertise-card {
+                background: #ffffff;
+                border-radius: 8px;
+                padding: 35px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+                border: 1px solid rgba(0, 0, 0, 0.05);
+                transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            }
+            .expertise-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 15px 45px rgba(0, 0, 0, 0.09);
+                border-color: rgba(186, 90, 52, 0.2);
+            }
+
+            .card-header {
+                display: flex;
+                align-items: center;
+                margin-bottom: 25px;
+                border-bottom: 2px solid #f4f4f6;
+                padding-bottom: 15px;
+            }
+
+            .card-icon {
+                font-size: 1.8rem;
+                margin-right: 15px;
+                color: #ba5a34;
+                line-height: 1;
+            }
+
+            .expertise-card h3 {
+                font-size: 1.15rem !important;
+                margin: 0 !important;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                color: #111111;
+                font-weight: 700;
+            }
+
+            /* Listes internes */
+            .tech-list {
+                list-style: none !important;
+                padding-left: 0 !important;
+                margin: 0;
+            }
+            .tech-list li {
+                position: relative;
+                padding-left: 25px;
+                margin-bottom: 15px;
+                color: #444444;
+                font-size: 1rem;
+                line-height: 1.5;
+                border-top: none !important; /* Enlève les lignes par défaut de Massively */
+                padding-top: 0 !important;
+            }
+            .tech-list li::before {
+                content: "•";
+                position: absolute;
+                left: 5px;
+                color: #ba5a34;
+                font-weight: bold;
+                font-size: 1.3rem;
+                top: -2px;
+            }
+            
+            .tech-list strong {
+                color: #111111;
+            }
+
+            /* Responsive Design */
+            @media screen and (max-width: 840px) {
+                .expertise-grid { grid-template-columns: 1fr; gap: 25px; }
+                .hero-welcome h2 { font-size: 1.8rem !important; }
+                #intro h1 { font-size: 2.8rem; }
+            }
+        </style>
+    </head>
+    <body class="is-preload">
+
+        <div id="wrapper" class="fade-in">
+
+            <div id="intro">
+                <h1>Aicha Makhlouf</h1>
+                <p>Software Engineer specialized in .NET, Web Development &amp; AI Systems</p>
+                <p style="font-size: 0.9rem; margin-top: 15px; color: #ffffff;">You are looking for a software engineer? You're in the right place.</p>
+                <ul class="actions">
+                    <li><a href="#header" class="button icon solid fa-arrow-down scrolly">Let me show you my world</a></li>
+                </ul>
+            </div>
+
+            <header id="header">
+                <a href="index.html" class="logo">Aicha Makhlouf</a>
+            </header>
+
+            <nav id="nav">
+                <ul class="links">
+                    <li class="active"><a href="index.html">Profile &amp; Expertise</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="formation.html">Education</a></li>
+					<li><a href="contact.html">Contact</a></li>
+                </ul>
+               <ul class="icons">
+                     <li><a href="https://www.linkedin.com/in/aicha-m24030611/" class="icon brands fa-linkedin-in" target="_blank"><span class="label">LinkedIn</span></a></li>
+                </ul>
+            </nav>
+
+            <div id="main">
+
+                <section class="hero-welcome">
+                    <svg class="hero-bg-network" viewBox="0 0 800 400" preserveAspectRatio="none">
+                        <circle cx="80" cy="100" r="4" fill="#fff"/>
+                        <circle cx="280" cy="220" r="5" fill="#fff"/>
+                        <circle cx="420" cy="80" r="3" fill="#fff"/>
+                        <circle cx="710" cy="300" r="6" fill="#fff"/>
+                        <circle cx="620" cy="120" r="4" fill="#fff"/>
+                        <line x1="80" y1="100" x2="280" y2="220" stroke="#fff" stroke-width="1.5"/>
+                        <line x1="280" y1="220" x2="420" y2="80" stroke="#fff" stroke-width="1"/>
+                        <line x1="420" y1="80" x2="620" y2="120" stroke="#fff" stroke-width="1"/>
+                        <line x1="620" y1="120" x2="710" y2="300" stroke="#fff" stroke-width="1.5"/>
+                        <line x1="280" y1="220" x2="710" y2="300" stroke="#fff" stroke-width="0.5"/>
+                    </svg>
+                    
+                    <h2>"Let's connect :)</h2>
+                    <p>
+						Passionate Software Engineer with 6 years of experience bridging the gap between robust software architecture and cutting-edge technology. 
+						From engineering reliable <strong>.NET solutions</strong> and scalable <strong>AI-powered web platforms</strong> to developing low-level <strong>embedded systems</strong>, 
+						I thrive on tackling complex problems, collaborating within agile teams, and driving innovative projects to success.
+                    </p>
+                    <a href="projects.html" class="btn-hero">Explore My Projects</a>
+                </section>
+
+                <h2 class="main-section-title">Professional Profile</h2>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem auto; line-height: 1.7; color: #444; font-size: 1.05rem;">
+					Specialized in <strong>.NET development</strong>, <strong>React.js</strong>, and <strong>Angular</strong>, with deep expertise in building high-performance web applications and stable enterprise desktop systems. 
+						My background bridges the gap between hardware and software, expanding into <strong>embedded systems</strong> and scalable <strong>AI platforms</strong>. 
+						I am dedicated to crafting innovative, clean, and modular architectures that significantly enhance user experiences.  
+              </p>
+
+                <hr style="margin: 3rem 0;" />
+
+                <h2 class="main-section-title">Technical Expertise</h2>
+                
+                <div class="expertise-grid">
+                    
+                    <div class="expertise-card">
+                        <div class="card-header">
+                            <span class="card-icon">⚙️</span>
+                            <h3>Backend &amp; Core Languages</h3>
+                        </div>
+                        <ul class="tech-list">
+                            <li><strong>Languages :</strong> C#, C / C++, Python, Java </li>
+                            <li><strong>Frameworks :</strong> .NET Core, ASP.NET Core, MVC5,.NET 6+ </li>
+                            <li><strong>Architecture :</strong> CQRS, Web API REST, SOA </li>
+                            <li><strong>ORM :</strong> Entity Framework, LINQ </li>
+                        </ul>
+                    </div>
+
+                    <div class="expertise-card">
+                        <div class="card-header">
+                            <span class="card-icon">💻</span>
+                            <h3>Frontend &amp; AI Platforms</h3>
+                        </div>
+                        <ul class="tech-list">
+                            <li><strong>JS Frameworks :</strong> React.js, Next.js, Angular, TypeScript </li>
+                            <li><strong>Web Essentials :</strong> JavaScript (ES6+), HTML5, CSS3, Tailwind CSS </li>
+                            <li><strong>State Management :</strong> Redux, Redux Toolkit </li>
+                            <li><strong>AI Integration :</strong> OpenAI API, Real-time Emotion Recognition</li>
+                        </ul>
+                    </div>
+
+                    <div class="expertise-card">
+                        <div class="card-header">
+                            <span class="card-icon">🔌</span>
+                            <h3>Embedded Systems</h3>
+                        </div>
+                        <ul class="tech-list">
+                            <li><strong>Hardware Boards :</strong> Beaglebone Black, Raspberry Pi, Arduino, PIC C </li>
+                            <li><strong>Tools &amp; Tech :</strong> Eclipse IDE, Qt (C++/Qt GUI Design) </li>
+                            <li><strong>Computer Vision :</strong> OpenCV (Image acquisition &amp; Face detection) </li>
+                            <li><strong>Protocols &amp; OS :</strong> MQTT (Real-time messages), Linux, Embedded Systems </li>
+                        </ul>
+                    </div>
+
+                    <div class="expertise-card">
+                        <div class="card-header">
+                            <span class="card-icon">🧪</span>
+                            <h3>Testing &amp; Databases</h3>
+                        </div>
+                        <ul class="tech-list">
+                            <li><strong>Automated Testing :</strong> Selenium WebDriver </li>
+                            <li><strong>Unit Testing :</strong> NUnit, MSTest, Moq Framework </li>
+                            <li><strong>Relational DB :</strong> SQL Server, MySQL, PostgreSQL </li>
+                            <li><strong>NoSQL &amp; Cloud :</strong> MongoDB, Firebase Architecture </li>
+                        </ul>
+                    </div>
+            </div>
+
+        </div>
+
+        <script src="assets/js/jquery.min.js"></script>
+        <script src="assets/js/jquery.scrollex.min.js"></script>
+        <script src="assets/js/jquery.scrolly.min.js"></script>
+        <script src="assets/js/browser.min.js"></script>
+        <script src="assets/js/breakpoints.min.js"></script>
+        <script src="assets/js/util.js"></script>
+        <script src="assets/js/main.js"></script>
+
+    </body>
+</html>

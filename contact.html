@@ -1,0 +1,219 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Contact - Aicha Makhlouf</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <link rel="stylesheet" href="assets/css/main.css" />
+        <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+        
+        <style>
+            /* Forces the active layout container background to match your mockups */
+            #main {
+                background: linear-gradient(135deg, #b86214 0%, #e08b2b 50%, #944d0b 100%) !important;
+                position: relative;
+                overflow: hidden;
+                color: #ffffff !important;
+                padding: 4em 3em;
+            }
+
+            /* Abstract particle line overlay mesh effect */
+            #main::before {
+                content: '';
+                position: absolute;
+                top: 0; left: 0; right: 0; bottom: 0;
+                background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+                background-size: 20px 20px;
+                opacity: 0.3;
+                pointer-events: none;
+            }
+
+            /* Override text element colors for darkness contrast rules */
+            #main h2, #main h3, #main h4, #main label {
+                color: #ffffff !important;
+            }
+            
+            #main p {
+                color: rgba(255, 255, 255, 0.9) !important;
+            }
+
+            /* Precise Orange Accent Styling rules for Buttons and Icons */
+            .button.primary, input[type="submit"] { 
+                background-color: #e08b2b !important; 
+                color: #ffffff !important; 
+                border: none !important;
+                box-shadow: 0 4px 12px rgba(224, 139, 43, 0.3) !important;
+                font-weight: 700 !important;
+                letter-spacing: 2px;
+            }
+            
+            .button.primary:hover, input[type="submit"]:hover {
+                background-color: #c97422 !important;
+            }
+
+            .contact-icon { 
+                color: #e08b2b !important; 
+                margin-right: 8px;
+            }
+
+            /* Custom Information Card Grids */
+            .info-card {
+                display: flex;
+                align-items: center;
+                background: #ffffff !important;
+                border-radius: 6px;
+                overflow: hidden;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+                margin-bottom: 1em;
+                height: 3.5em;
+            }
+
+            .info-card.variant {
+                background: rgba(255, 255, 255, 0.75) !important;
+                border: 1px solid rgba(255,255,255,0.4);
+            }
+
+            .info-card .card-icon-slot {
+                background: #c97422;
+                color: #ffffff;
+                height: 100%;
+                width: 3.5em;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.1em;
+            }
+
+            .info-card .card-text-slot {
+                padding: 0 1.2em;
+                font-weight: 600;
+                color: #2e3436 !important;
+            }
+
+            .info-card .card-text-slot a {
+                color: #2e3436 !important;
+                border-bottom: none !important;
+            }
+
+            /* Dark Elegant Wrapper Form Setup */
+            .form-dark-panel {
+                background: #1d242a;
+                padding: 2.5em;
+                border-radius: 8px;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+                margin-top: 2em;
+            }
+
+            .form-dark-panel input[type="text"],
+            .form-dark-panel input[type="email"],
+            .form-dark-panel textarea {
+                background: #283139 !important;
+                border: 1px solid #38444f !important;
+                color: #ffffff !important;
+                border-radius: 4px;
+            }
+
+            .form-dark-panel input::placeholder,
+            .form-dark-panel textarea::placeholder {
+                color: #708090 !important;
+            }
+            
+            .form-dark-panel input[type="submit"] {
+                width: 100%;
+                height: 3.5em;
+            }
+        </style>
+    </head>
+    <body class="is-preload">
+
+        <div id="wrapper">
+            <header id="header">
+                <a href="index.html" class="logo">Aicha Makhlouf</a>
+            </header>
+
+            <nav id="nav">
+                <ul class="links">
+                    <li><a href="index.html">Profile & Expertise</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="formation.html">Education</a></li>
+                    <li class="active"><a href="contact.html">Contact</a></li>
+                </ul>
+                <ul class="icons">
+                     <li><a href="https://www.linkedin.com/in/aicha-m24030611/" class="icon brands fa-linkedin-in" target="_blank"><span class="label">LinkedIn</span></a></li>
+                </ul>
+            </nav>
+
+            <div id="main">
+                <section class="post">
+                    <header class="major">
+                        <h2>Get In Touch</h2>
+                        <p>Feel free to reach out for professional opportunities.</p>
+                    </header>
+
+                    <div class="row">
+                        <div class="col-6 col-12-small">
+                            <div class="info-card">
+                                <div class="card-icon-slot"><span class="icon solid fa-phone-alt"></span></div>
+                                <div class="card-text-slot"><a href="tel:+4915218215692">+49 1521 8215692 (Germany)</a></div>
+                            </div>
+                            <div class="info-card">
+                                <div class="card-icon-slot"><span class="icon solid fa-phone-alt"></span></div>
+                                <div class="card-text-slot"><a href="tel:+21624303088">+216 24 303 088 (Tunisia)</a></div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-12-small">
+                            <div class="info-card variant">
+                                <div class="card-icon-slot"><span class="icon solid fa-map-marker-alt"></span></div>
+                                <div class="card-text-slot">Munich - Germany</div>
+                            </div>
+                            <div class="info-card variant">
+                                <div class="card-icon-slot"><span class="icon solid fa-map-marker-alt"></span></div>
+                                <div class="card-text-slot">Mahdia - Tunisia</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <h3>Resume</h3>
+                    <ul class="actions">
+                        <li><a href="assets/CV_Aicha_Makhlouf.pdf" class="button primary icon solid fa-download">Download CV</a></li>
+                    </ul>
+
+                    <hr />
+
+                    <div class="form-dark-panel">
+                        <h3>Send me a message</h3>
+                        <form method="post" action="https://formspree.io/f/xvznrkre">
+                            <div class="fields">
+                                <div class="field">
+                                    <label for="name"><span class="icon solid fa-user contact-icon"></span>Full Name*</label>
+                                    <input type="text" name="name" id="name" placeholder="Full Name *" required />
+                                </div>
+                                <div class="field">
+                                    <label for="email"><span class="icon solid fa-envelope contact-icon"></span>Email *</label>
+                                    <input type="email" name="email" id="email" placeholder="Your email *" required />
+                                </div>
+                                <div class="field">
+                                    <label for="message"><span class="icon solid fa-comments contact-icon"></span>Message *</label>
+                                    <textarea name="message" id="message" rows="6" placeholder="Your message *" required></textarea>
+                                </div>
+                            </div>
+                            <ul class="actions">
+                                <li><input type="submit" value="SEND" /></li>
+                            </ul>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <script src="assets/js/jquery.min.js"></script>
+        <script src="assets/js/jquery.scrollex.min.js"></script>
+        <script src="assets/js/jquery.scrolly.min.js"></script>
+        <script src="assets/js/browser.min.js"></script>
+        <script src="assets/js/breakpoints.min.js"></script>
+        <script src="assets/js/util.js"></script>
+        <script src="assets/js/main.js"></script>
+    </body>
+</html>

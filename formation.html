@@ -1,0 +1,224 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Education - Aicha Makhlouf</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <link rel="stylesheet" href="assets/css/main.css" />
+        <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+        <style>
+            /* --- STYLE TIMELINE VERTICALE --- */
+            .timeline-container {
+                position: relative;
+                max-width: 900px;
+                margin: 4rem auto;
+                padding: 0 20px;
+            }
+
+            /* La ligne verticale centrale */
+            .timeline-container::after {
+                content: '';
+                position: absolute;
+                width: 2px;
+                background-color: rgba(0, 0, 0, 0.1);
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                margin-left: -1px;
+                z-index: 1;
+            }
+
+            /* Conteneur pour chaque entrée */
+            .timeline-item {
+                padding: 10px 40px;
+                position: relative;
+                background-color: inherit;
+                width: 50%;
+                z-index: 2;
+            }
+
+            /* Le badge rond (Le logo) */
+            .timeline-badge {
+                width: 100px;
+                height: 100px;
+                position: absolute;
+                top: 15px;
+                border-radius: 50%;
+                z-index: 3;
+                overflow: hidden;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+                border: 2px solid #ffffff;
+                background: #ffffff;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .timeline-badge img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                padding: 5px;
+            }
+
+            /* Positionnement Alterné (Gauche / Droite) */
+            .timeline-item.left {
+                left: 0;
+                text-align: right;
+            }
+            .timeline-item.right {
+                left: 50%;
+                text-align: left;
+            }
+
+            /* Positionnement spécifique des badges */
+            .timeline-item.left .timeline-badge {
+                right: -50px;
+            }
+            .timeline-item.right .timeline-badge {
+                left: -50px;
+            }
+
+            /* Style du contenu textuel */
+            .timeline-content {
+                padding: 0 20px;
+            }
+            .timeline-content .date {
+                font-family: "Source Sans Pro", Helvetica, sans-serif;
+                font-weight: 700;
+                color: #ba5a34;
+                font-size: 1.1rem;
+                margin-bottom: 0.25rem;
+                letter-spacing: 0.05rem;
+            }
+            .timeline-content h3 {
+                font-size: 1.3rem;
+                color: #111111;
+                margin-bottom: 0.5rem;
+                text-transform: uppercase;
+                letter-spacing: 0.1rem;
+                line-height: 1.2;
+            }
+            .timeline-content p {
+                font-size: 0.9rem;
+                color: #555555;
+                line-height: 1.6;
+                margin: 0;
+            }
+
+            /* Responsive : Timeline linéaire sur mobile */
+            @media screen and (max-width: 768px) {
+                .timeline-container::after {
+                    left: 40px;
+                }
+                .timeline-item {
+                    width: 100%;
+                    padding-left: 100px;
+                    padding-right: 20px;
+                    text-align: left !important;
+                }
+                .timeline-item.right {
+                    left: 0;
+                }
+                .timeline-badge {
+                    width: 70px;
+                    height: 70px;
+                    left: 5px !important;
+                    right: auto !important;
+                    top: 10px;
+                }
+                .timeline-content h3 {
+                    font-size: 1.2rem;
+                }
+            }
+        </style>
+    </head>
+    <body class="is-preload">
+
+        <div id="wrapper">
+
+            <header id="header">
+                <a href="index.html" class="logo">Aicha Makhlouf</a>
+            </header>
+
+            <nav id="nav">
+                <ul class="links">
+                    <li><a href="index.html">Profile &amp; Expertise</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li class="active"><a href="formation.html">Education</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <ul class="icons">
+                     <li><a href="https://www.linkedin.com/in/aicha-m24030611/" class="icon brands fa-linkedin-in" target="_blank"><span class="label">LinkedIn</span></a></li>
+                </ul>
+            </nav>
+
+            <div id="main">
+                <header class="major">
+                    <h2>Education</h2>
+                    <p>Mon parcours académique et mes diplômes d'ingénierie.</p>
+                </header>
+
+                <div class="timeline-container">
+
+                    <div class="timeline-item left">
+                        <div class="timeline-badge">
+                            <img src="images/Logo_ENISo,_Tunisie.svg.png" alt="ENISO" onerror="this.src='https://placehold.co/100x100?text=ENISO'"/>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="date">2018</div>
+                            <h3>Master of Science in Road and Traffic Engineering</h3>
+                            <p>
+                                <strong>National Engineering School of Sousse (ENISO)</strong><br/>
+                                Focus: Intelligent traffic control systems, Embedded and software development.<br/>
+                                <span style="font-style: italic; font-size: 0.85rem; color: #777;">Thesis: Design and optimization of an inductive connection for wireless charging of electric vehicles.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item right">
+                        <div class="timeline-badge">
+                            <img src="images/ENIM.jpg" alt="ENIM" onerror="this.src='https://placehold.co/100x100?text=ENIM'"/>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="date">2016</div>
+                            <h3>Bachelor's degree in Electrical Engineering</h3>
+                            <p>
+                                <strong>National Engineering School of Monastir (ENIM)</strong><br/>
+                                Focus: Design of digital circuits, Technical Computer Science.<br/>
+                                <span style="font-style: italic; font-size: 0.85rem; color: #777;">Thesis: Conception and realization of a 3D scanner.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item left">
+                        <div class="timeline-badge">
+                            <img src="images/ipeim.jpg" alt="IPEIM" onerror="this.src='https://placehold.co/100x100?text=IPEIM'"/>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="date">2013</div>
+                            <h3>Preparatory School Diploma</h3>
+                            <p>
+                                <strong>Preparatory Institute for Engineering Studies of Monastir (IPEIM)</strong><br/>
+                                Speciality: Mathematics and Physics (MP).<br/>
+                                Focus: Analysis, Algebra, Electromagnetism, Mechanics, Waves.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+        <script src="assets/js/jquery.min.js"></script>
+        <script src="assets/js/jquery.scrollex.min.js"></script>
+        <script src="assets/js/jquery.scrolly.min.js"></script>
+        <script src="assets/js/browser.min.js"></script>
+        <script src="assets/js/breakpoints.min.js"></script>
+        <script src="assets/js/util.js"></script>
+        <script src="assets/js/main.js"></script>
+
+    </body>
+</html>
